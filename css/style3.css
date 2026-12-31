@@ -1,0 +1,2147 @@
+/* Background photo: change it in this one place */
+body {
+	--bg-photo: url(../img/3.png);
+	background: #0a1216 var(--bg-photo) no-repeat center center fixed;
+	background-size: cover;
+	color: #c5a24c;
+	font-family: 'BioRhyme', serif;
+}
+
+a {
+	color: #fff;
+}
+
+a:hover,
+a:focus {
+	color: #c5a24c;
+}
+
+.codrops-header {
+	background: none;
+}
+
+.codrops-header__tagline,
+.codrops-demos,
+.content__description,
+.content__meta {
+	font-family: 'Roboto Condensed', sans-serif;
+}
+
+.codrops-demos a.current-demo {
+	color: #c5a24c;
+}
+
+.calendar {
+	-webkit-perspective: 2500px;
+	perspective: 2500px;
+}
+.no-js .cube {
+	border: 3px solid #fff;
+	outline: 1px solid #fff;
+	background: #f0f0f0 url(../img/c1.png) no-repeat center center;
+}
+.no-js .cube:not(.cube--inactive):nth-child(2n) {
+	background-image: url(../img/c2.png);
+}
+.no-js .cube:not(.cube--inactive):nth-child(3n) {
+	background-image: url(../img/c3.png);
+}
+.no-js .cube:not(.cube--inactive):nth-child(4n) {
+	background-image: url(../img/c4.png);
+}
+.no-js .cube:not(.cube--inactive):nth-child(5n) {
+	background-image: url(../img/c5.png);
+}
+.no-js .cube--inactive {
+	background: #e6e6e6;
+}
+
+
+/* With JS we insert a number span into the cube */
+.no-js .cube::after {
+	font-weight: 700;
+	color: #cc0019;
+	background: #fff;
+	width: 100%;
+	text-align: center;
+	top: 50%;
+	height: 1.5em;
+	line-height: 1.5;
+	bottom: auto;
+	margin: -0.75em 0 0;
+}
+.no-js .cube--inactive::after {
+	color: #cac9c9;
+}
+
+.js .content__block {
+	width: 100%;
+	padding: 0 5vw 0 20vw;
+}
+
+.js .content__description {
+	padding: 0 0 0 4vw;
+}
+
+.content__number {
+	display: none; /* big day number on the opened view: hidden */
+	color: #000;
+	font-weight: bold;
+	line-height: 0.5;
+	letter-spacing: -0.175em;
+	font-size: 30vw;
+	left: -5vw;
+	bottom: 8vh;
+}
+
+.content__title {
+	font-size: 6vw;
+}
+
+.title {
+	color: #c5a24c;
+	right: auto;
+	left: 3vw;
+}
+
+@media screen and (max-width: 50.75em) {
+	.js .content__block {
+		padding: 4em 2em 0;
+		-webkit-justify-content: flex-start;
+		-ms-flex-pack: start;
+		justify-content: flex-start;
+	}
+	.content__number {
+		bottom: 30vh;
+	}
+}
+
+/* ΤΙ? ΠΑΙΚΤΙΚΟΤΗΤΑ; title + logo. Sizes live in variables so the mobile back button can line up with them. */
+:root {
+	--title-fs: 3.75rem;   /* title text size */
+	--title-pad: 0.75rem;  /* space above/below the title */
+	--logo-h: 2.6;          /* logo height, as a multiple of the text size (156px here) */
+	--header-pad: 8px;     /* header's own top padding */
+	/* total header height, used to size the boxes so they fit below it */
+	--header-h: calc(2 * var(--header-pad) + 2 * var(--title-pad) + var(--title-fs) * var(--logo-h));
+}
+
+@media screen and (max-width: 50.75em) {
+	:root {
+		--title-fs: 3.25rem;
+		--title-pad: 0.5rem;
+		--logo-h: 2.54;     /* logo ~132px */
+	}
+}
+
+@media screen and (max-width: 26em) {
+	:root {
+		--title-fs: 2.4rem;
+		--title-pad: 0.25rem;
+		--logo-h: 2.1;      /* logo ~80px */
+		--header-pad: 6px;
+	}
+}
+
+
+/* Very narrow phones: smaller, so the logo stays clear of the sound button */
+@media screen and (max-width: 21.5em) {
+	:root { --title-fs: 2rem; }
+}
+
+.codrops-header__title {
+	display: -webkit-inline-flex;
+	display: inline-flex;
+	-webkit-align-items: center;
+	align-items: center; /* text and logo centred on each other */
+	gap: 0.2em;
+	font-size: var(--title-fs);
+	line-height: 1;
+	padding: var(--title-pad) 0.5rem;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-weight: 400; /* Lilita One has only one weight; bold would look smudged */
+	font-style: normal;
+	color: #c5a24c; /* gold */
+	/* white outline around the letters */
+	filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);
+}
+
+
+/* Portrait screens (phones, tablets held upright): the photo fills the height, cropped at the sides */
+@media screen and (max-aspect-ratio: 1/1) {
+	body {
+		background: #0a1216 var(--bg-photo) center / cover no-repeat;
+		background-attachment: scroll; /* 'fixed' zooms/blurs on iPhone */
+		min-height: 100vh;
+	}
+}
+
+/* Mobile: back button pinned top-right, vertically centred on the title row
+   (title row height = logo height + padding; the button is 44px tall) */
+@media screen and (max-width: 50.75em) {
+	.btn-back {
+		position: fixed;
+		z-index: 1001; /* above the header (z-index 1000), so taps reach the button */
+		top: calc(var(--header-pad) + var(--title-pad) + var(--title-fs) * var(--logo-h) / 2 - 22px);
+		right: 20px;
+		bottom: auto;
+		margin: 0;
+	}
+}
+
+@media screen and (max-width: 26em) {
+	.btn-back {
+		right: 15px;
+	}
+}
+
+/* Back button: gold with a white stroke, matching the ΤΙ? ΠΑΙΚΤΙΚΟΤΗΤΑ; title */
+.btn-back {
+	color: #d4a017;
+	font-weight: 700;
+	/* white outline around the arrow, drawn behind it so the gold stays visible */
+	text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff, 1px 1px #fff, -1px -1px #fff, 1px -1px #fff, -1px 1px #fff;
+	box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff; /* white line outside and inside the gold border */
+}
+
+.btn-back:hover,
+.btn-back:focus {
+	color: #b8860b;
+}
+
+/* Logo next to the title */
+.title-logo {
+	/* round: the warrior, cut from img/Logo.png */
+	height: calc(var(--logo-h) * 1em);
+	width: calc(var(--logo-h) * 1em);
+	object-fit: cover;
+	object-position: 40% 50%;
+	border: 3px solid #c5a24c;
+	border-radius: 50%;
+	margin: 0;
+	-webkit-flex-shrink: 0;
+	flex-shrink: 0; /* never squash the logo sideways */
+}
+
+/* Desktop: title + logo centred. (Phones/tablets keep them on the left, next to the back button.) */
+@media screen and (min-width: 50.8125em) {
+	.codrops-header {
+		-webkit-justify-content: center;
+		justify-content: center;
+		padding-left: 1em;
+		padding-right: 1em; /* equal sides so it's truly centred */
+	}
+}
+
+/* White outline on all gold text (opened day text, hover title, links on hover).
+   Sized in em so big headings get a thicker outline than body text. */
+.content__block,
+.title,
+a:hover,
+a:focus {
+	text-shadow:
+		max(1px, 0.04em) 0 #fff, min(-1px, -0.04em) 0 #fff, 0 max(1px, 0.04em) #fff, 0 min(-1px, -0.04em) #fff,
+		max(1px, 0.03em) max(1px, 0.03em) #fff, min(-1px, -0.03em) min(-1px, -0.03em) #fff,
+		max(1px, 0.03em) min(-1px, -0.03em) #fff, min(-1px, -0.03em) max(1px, 0.03em) #fff; /* at least 1px on small text */
+}
+
+/* The opened day scrolls if the card is taller than the screen,
+   and stays centred when it fits (auto margins instead of justify-content: center). */
+.js .content__block {
+	-webkit-justify-content: flex-start;
+	justify-content: flex-start;
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding-top: 1em; /* this area already starts below the header */
+	padding-bottom: 2em;
+}
+.js .content__block > :first-child { margin-top: auto; }
+.js .content__block > :last-child { margin-bottom: auto; }
+.content__block:not(.content__block--current) { pointer-events: none; }
+
+/* The question / result card */
+.js .content__description.quiz {
+	font-family: 'Roboto Condensed', sans-serif;
+	font-size: 1.1rem;
+	color: #1c2d3f;
+	text-shadow: none;
+	background: rgba(255, 255, 255, 0.92);
+	border: 3px solid #c5a24c;
+	border-radius: 18px;
+	box-shadow: 0 10px 30px rgba(28, 45, 63, 0.25);
+	padding: 1.25em 1.5em 1.5em;
+	margin: 1.25em 0 0.75em 4vw;
+	max-width: 36em;
+	-webkit-user-select: none;
+	user-select: none;
+}
+.js .content__meta { text-shadow: none; color: #fff; }
+
+.quiz__kicker {
+	margin: 0 0 0.35em;
+	font-size: 0.8em;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #cc0019;
+	font-weight: 700;
+}
+.quiz__question {
+	margin: 0 0 0.8em;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-weight: 400;
+	font-size: 1.6em;
+	line-height: 1.15;
+	color: #1c2d3f;
+}
+.quiz__answers {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.6em;
+}
+.quiz__answer {
+	font: inherit;
+	font-size: 1em;
+	text-align: left;
+	color: #000;
+	background: #fff;
+	border: 2px solid #e4d3a0;
+	border-radius: 12px;
+	padding: 0.75em 0.9em;
+	min-height: 3.2em;
+	cursor: pointer;
+	transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.quiz__answer:focus-visible {
+	outline: none;
+	border-color: #c5a24c;
+	background: #fbf5e3;
+	transform: translateY(-2px);
+}
+
+/* Result */
+.quiz__result {
+	display: flex;
+	align-items: center;
+	gap: 1.1em;
+	margin: 0.4em 0 0.8em;
+}
+.quiz__rank {
+	margin: 0;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-weight: 400;
+	font-size: 2.4em;
+	line-height: 1;
+	color: #c5a24c;
+	text-shadow: 1px 1px 0 #1c2d3f33;
+}
+.quiz__rank-title {
+	margin: 0.15em 0 0.4em;
+	font-weight: 700;
+	color: #cc0019;
+}
+.avatar {
+	flex: none;
+	width: 6.5em;
+	height: 6.5em;
+	border-radius: 50%;
+	overflow: hidden;
+	border: 4px solid #c5a24c;
+	background: #1c2d3f;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.avatar img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.quiz__sofar,
+.quiz__final {
+	border-top: 2px dashed #e4d3a0;
+	padding-top: 0.8em;
+}
+.quiz__final .quiz__rank { font-size: 3em; }
+.quiz__bars { margin: 0.3em 0 0.6em; }
+.quiz__bar {
+	display: grid;
+	grid-template-columns: 6.5em 1fr 2.8em;
+	align-items: center;
+	gap: 0.6em;
+	margin: 0.3em 0;
+	font-size: 0.95em;
+}
+.quiz__bar-track {
+	height: 0.7em;
+	border-radius: 1em;
+	background: #f1e7c8;
+	overflow: hidden;
+}
+.quiz__bar-fill {
+	display: block;
+	height: 100%;
+	border-radius: 1em;
+	background: linear-gradient(90deg, #cc0019, #c5a24c);
+}
+.quiz__bar-pct { text-align: right; font-weight: 700; }
+.quiz__hint,
+.quiz__thanks {
+	margin: 0.4em 0 0;
+	font-size: 0.9em;
+	color: #55606b;
+}
+
+/* Phones and tablets: card full width, answers stacked */
+@media screen and (max-width: 50.75em) {
+	.js .content__block {
+		padding: 0.5em 1em 2em;
+	}
+	.js .content__title { font-size: 2.6rem; }
+	.js .content__description.quiz {
+		margin: 0.8em 0 0.5em;
+		padding: 1em 1.1em 1.2em;
+		font-size: 1rem;
+		max-width: none;
+	}
+	.quiz__answers { grid-template-columns: 1fr; }
+	.quiz__question { font-size: 1.4em; }
+	.avatar { width: 5em; height: 5em; }
+}
+
+/* Opened day: title, card and date centred on the screen (desktop and mobile) */
+.js .content__block {
+	width: 100%;
+	padding-left: 5vw;
+	padding-right: 5vw;
+	-webkit-align-items: center;
+	align-items: center;
+	text-align: center;
+}
+.js .content__description.quiz {
+	width: 100%;
+	max-width: 36em;
+	margin-left: auto;
+	margin-right: auto;
+}
+.js .content__meta {
+	padding: 0;
+}
+.quiz__kicker,
+.quiz__question,
+.quiz__answer {
+	text-align: center;
+}
+.quiz__result,
+.quiz__bars {
+	text-align: left;
+}
+.quiz__hint,
+.quiz__thanks {
+	text-align: center;
+}
+
+@media screen and (max-width: 50.75em) {
+	.js .content__block {
+		padding-left: 1em;
+		padding-right: 1em;
+	}
+}
+
+/* The hover title over the boxes and the date:
+   same font as the ΤΙ? ΠΑΙΚΤΙΚΟΤΗΤΑ; title, Christmas green, no white stroke. */
+.js .content__title,
+.title,
+.js .content__meta {
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-weight: 400;
+	color: #000;
+}
+.js .content__title,
+.js .content__title *,
+.title,
+.title *,
+.js .content__meta {
+	text-shadow: none;
+}
+.title::before {
+	color: #000; /* day number in front of the hover title */
+}
+.js .content__meta::before {
+	content: none; /* no dash before the date */
+}
+
+/* ===================== ΤΙ? ΠΑΙΚΤΙΚΟΤΗΤΑ; intro (rules, then the titles) ===================== */
+.intro-active .cubes,
+.intro-active .title {
+	visibility: hidden; /* boxes stay hidden until "Begin" */
+}
+.intro {
+	position: absolute;
+	z-index: 200;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	padding: 1em 1em 2em;
+}
+.intro__card {
+	margin: auto; /* centred, and scrolls when taller than the screen */
+	width: 100%;
+	max-width: 36em;
+	font-family: 'Roboto Condensed', sans-serif;
+	font-size: 1.1rem;
+	color: #1c2d3f;
+	text-align: center;
+	background: rgba(255, 255, 255, 0.92);
+	border: 3px solid #c5a24c;
+	border-radius: 18px;
+	box-shadow: 0 10px 30px rgba(28, 45, 63, 0.25);
+	padding: 1.25em 1.5em 1.5em;
+}
+.intro__title {
+	margin: 0 0 0.7em;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-weight: 400;
+	font-size: 2em;
+	line-height: 1.1;
+	color: #000;
+}
+.intro__rules {
+	list-style: none;
+	margin: 0 0 1.2em;
+	padding: 0;
+	text-align: left;
+}
+.intro__rules li {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.7em;
+	padding: 0.55em 0;
+	border-bottom: 2px dashed #f1e7c8;
+}
+.intro__rules li:last-child { border-bottom: 0; }
+.intro__icon {
+	flex: none;
+	width: 1.6em;
+	font-size: 1.2em;
+	line-height: 1.1;
+	text-align: center;
+}
+.intro__rank-name {
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-size: 1.35em;
+	color: #c5a24c;
+	margin-right: 0.4em;
+}
+.intro__rank-title {
+	font-weight: 700;
+	color: #cc0019;
+	white-space: nowrap;
+}
+.intro__nav {
+	display: flex;
+	justify-content: center;
+	gap: 0.8em;
+}
+.intro__btn {
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-size: 1.3em;
+	color: #fff;
+	background: #000;
+	border: 0;
+	border-radius: 999px;
+	padding: 0.5em 2.2em;
+	cursor: pointer;
+	box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+	transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.intro__btn:focus-visible {
+	outline: 3px solid #c5a24c;
+	outline-offset: 2px;
+	background: #2b2b2b;
+	transform: translateY(-2px);
+	box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+}
+.intro__btn--ghost {
+	color: #000;
+	background: #fff;
+	box-shadow: 0 0 0 2px #000;
+}
+.intro__btn--ghost:focus-visible {
+	background: #ededed;
+	box-shadow: 0 0 0 2px #000;
+}
+
+@media screen and (max-width: 50.75em) {
+	.intro { padding: 0.5em 1em 2em; }
+	.intro__card { font-size: 1rem; padding: 1em 1.1em 1.2em; }
+	.intro__title { font-size: 1.6em; }
+}
+
+/* Intro card never gets cut off: the card always fits the screen (rounded corners,
+   heading and buttons stay visible) and only the list inside it scrolls. */
+.intro {
+	overflow: hidden;
+}
+.intro__card {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;          /* allow the card to shrink to the screen height */
+	max-height: 100%;
+	overflow: hidden;
+}
+.intro__rules {
+	min-height: 0;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: #c5a24c transparent;
+	padding-right: 0.4em;
+	margin-right: -0.4em;   /* keep text aligned; the scrollbar sits in the padding */
+	/* room on the left so the round photos (and their hover ring) aren't cut by the scroll box */
+	padding-left: 0.5em;
+	margin-left: -0.5em;
+}
+.intro__card > .quiz__kicker,
+.intro__title,
+.intro__card > .intro__btn,
+.intro__nav {
+	flex: none;
+}
+.intro__card > .intro__btn {
+	align-self: center;
+}
+
+/* Gold line under the intro heading, separating it from the scrolling list */
+.intro__title {
+	padding-bottom: 0.45em;
+	margin-bottom: 0.3em;
+	border-bottom: 3px solid #c5a24c;
+}
+
+.avatar { position: relative; }
+
+/* Before "Begin": the raw boxes stay hidden (they're built in the chosen language afterwards) */
+.intro-active .calendar {
+	visibility: hidden;
+}
+
+/* Keep each word of a day title on one line */
+.content__word {
+	display: inline-block;
+	white-space: nowrap;
+	font-weight: inherit;
+}
+@media screen and (max-width: 50.75em) {
+	.js .content__title { font-size: 2.2rem; line-height: 1.05; }
+}
+@media screen and (max-width: 26em) {
+	.js .content__title { font-size: 1.9rem; }
+}
+
+/* Game title, on two lines */
+.title-text {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	line-height: 1;
+}
+
+.title-text { width: min-content; }
+.title-main { white-space: nowrap; }
+
+/* Title list: the name never breaks */
+.intro__rank-name { white-space: nowrap; }
+/* Phones: name on the first line, title ("Το Φάντασμα του Σπιτιού") on the second */
+@media screen and (max-width: 50.75em) {
+	.intro__rank-name,
+	.intro__rank-title {
+		display: block;
+		margin-right: 0;
+	}
+	.intro__rank-title {
+		white-space: normal;
+		margin-top: 0.1em;
+	}
+}
+
+/* Touch screens: no "hover" look gets stuck on the answer that appears under the finger.
+   Hover effects apply only on devices with a real mouse; keyboard focus uses :focus-visible. */
+@media (hover: hover) and (pointer: fine) {
+	.quiz__answer:hover {
+		border-color: #c5a24c;
+		background: #fbf5e3;
+		transform: translateY(-2px);
+	}
+	.intro__btn:hover {
+		background: #2b2b2b;
+		transform: translateY(-2px);
+		box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+	}
+	.intro__btn--ghost:hover {
+		background: #ededed;
+		box-shadow: 0 0 0 2px #000;
+	}
+}
+/* Brief press feedback while the finger is down (it ends when you let go) */
+.quiz__answer:active {
+	background: #fbf5e3;
+	border-color: #c5a24c;
+}
+
+.final {
+	text-align: center;
+	border-top: 2px dashed #e4d3a0;
+	margin-top: 0.4em;
+	padding-top: 1em;
+}
+.final__kicker {
+	margin: 0;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-size: 1.5em;
+	color: #cc0019;
+}
+.final__lead {
+	margin: 0.2em 0 0.9em;
+	color: #55606b;
+}
+@keyframes final-pop {
+	from { transform: scale(0.2) rotate(-12deg); opacity: 0; }
+	to { transform: none; opacity: 1; }
+}
+@keyframes final-glow {
+	0%, 100% { box-shadow: 0 0 0 6px #fff, 0 0 32px 8px rgba(197, 162, 76, 0.75); }
+	50% { box-shadow: 0 0 0 6px #fff, 0 0 46px 16px rgba(197, 162, 76, 0.95); }
+}
+.final__about { margin: 0 auto 0.5em; max-width: 27em; font-size: 1.15em; line-height: 1.35; }
+
+/* Ο μεγάλος κύκλος με την παιχτικότητα, που λάμπει */
+.final__stat {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.15em;
+	box-sizing: border-box;
+	width: 10.5em;
+	height: 10.5em;
+	margin: 1.2em auto 1.5em;
+	border-radius: 50%;
+	border: 5px solid #c5a24c;
+	background: #fbf5e3;
+	box-shadow: 0 0 0 6px #fff, 0 0 32px 8px rgba(197, 162, 76, 0.75);
+	animation: final-pop 0.9s 1.1s cubic-bezier(0.2, 1.6, 0.4, 1) both, final-glow 2.4s 2s ease-in-out infinite;
+}
+.final__stat-num {
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-size: 3.2em;
+	line-height: 1;
+	color: #000;
+}
+.final__stat-label { color: #55606b; font-size: 1.05em; line-height: 1.2; }
+
+.final__section { margin-top: 0.4em; }
+
+.avatar--tiny {
+	width: 1.9em;
+	height: 1.9em;
+	border-width: 2px;
+	flex: none;
+}
+
+/* Per game: bars with small badges, filling up one after another */
+.quiz__bars--pics .quiz__bar {
+	grid-template-columns: 8.5em 1fr 2.8em;
+	margin: 0.4em 0;
+}
+.quiz__bars--pics .quiz__bar-name {
+	display: flex;
+	align-items: center;
+	gap: 0.45em;
+	white-space: nowrap;
+}
+.final .quiz__bar-fill { animation: final-bar 1.2s 1.6s ease-out both; }
+.final .quiz__bar:nth-child(2) .quiz__bar-fill { animation-delay: 1.75s; }
+.final .quiz__bar:nth-child(3) .quiz__bar-fill { animation-delay: 1.9s; }
+.final .quiz__bar:nth-child(4) .quiz__bar-fill { animation-delay: 2.05s; }
+.final .quiz__bar:nth-child(5) .quiz__bar-fill { animation-delay: 2.2s; }
+.final .quiz__bar:nth-child(6) .quiz__bar-fill { animation-delay: 2.35s; }
+.final .quiz__bar:nth-child(7) .quiz__bar-fill { animation-delay: 2.5s; }
+@keyframes final-bar { from { width: 0; } }
+
+.final__share { margin: 0.6em 0 0.2em; }
+
+/* Confetti */
+.confetti {
+	position: fixed;
+	inset: 0;
+	z-index: 6000;
+	pointer-events: none;
+	overflow: hidden;
+}
+@keyframes confetti-fall {
+	from { transform: translateY(0) rotate(0); opacity: 1; }
+	85% { opacity: 1; }
+	to { transform: translateY(110vh) rotate(var(--spin, 360deg)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.confetti { display: none; }
+	.final__stat, .final__rank-pic, .final .quiz__bar-fill { animation: none; }
+}
+
+@media screen and (max-width: 50.75em) {
+	.quiz__bars--pics .quiz__bar { grid-template-columns: 7.2em 1fr 2.6em; }
+}
+@media screen and (max-width: 50.75em) {
+	.final__share { font-size: 1.1em; padding: 0.55em 1.3em; white-space: nowrap; }
+}
+
+/* ===================== Calendar tiles (replace the 3D boxes) =====================
+   Same look as the "month at a glance" circles on the final screen. */
+.cubes .cube {
+	-webkit-transform-style: flat;
+	transform-style: flat;
+}
+.tile {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	border: 3px dashed #c5a24c;
+	background: rgba(255, 255, 255, 0.9);
+	box-shadow: 0 4px 14px rgba(28, 45, 63, 0.18);
+}
+.tile__num {
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-size: calc(var(--cube) * 0.36);
+	line-height: 1;
+	color: #000;
+}
+/* Played days: the title's badge fills the circle, the round number sits on a small gold badge */
+.cube--done .tile {
+	border: 3px solid #c5a24c;
+	background: #1c2d3f;
+}
+.avatar--tile {
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+.tile__badge {
+	position: absolute;
+	right: -6%;
+	bottom: -6%;
+	min-width: calc(var(--cube) * 0.38);
+	height: calc(var(--cube) * 0.38);
+	padding: 0 0.2em;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 999px;
+	border: 2px solid #fff;
+	background: #c5a24c;
+	color: #fff;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-size: calc(var(--cube) * 0.2);
+	line-height: 1;
+}
+
+/* Back / Next day buttons under a day's result */
+.quiz__nav {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.7em;
+	margin-top: 1.1em;
+	padding-top: 1em;
+	border-top: 2px dashed #e4d3a0;
+}
+.quiz__nav .intro__btn { font-size: 1.15em; padding: 0.5em 1.6em; }
+.intro__btn.is-disabled,
+.intro__btn:disabled {
+	background: #d9d9d9;
+	color: #767676;
+	box-shadow: none;
+	cursor: not-allowed;
+	transform: none;
+}
+@media screen and (max-width: 50.75em) {
+	.quiz__nav .intro__btn { font-size: 1.05em; padding: 0.5em 1.1em; }
+}
+
+/* The corner back arrow is gone: every card has its own "Back" button instead */
+.btn-back {
+	display: none !important;
+}
+.quiz__nav--question {
+	margin-top: 1em;
+	padding-top: 0.9em;
+}
+
+/* ===================== Quick game: 10 numbered tiles ===================== */
+.js .mode-quick .cubes .cube:first-child {
+	margin-left: calc(var(--gap) / 2); /* no December weekday offset */
+}
+@media screen and (min-width: 50.8125em) {
+	/* 2 rows of 5, a bit bigger, centred */
+	.mode-quick {
+		--cube: min(11vw, calc((100vh - var(--header-h, 120px) - 6em) / 3));
+	}
+	.js .mode-quick .calendar {
+		padding-left: calc((100vw - (5 * (var(--cube) + var(--gap)))) / 2);
+		padding-right: calc((100vw - (5 * (var(--cube) + var(--gap)))) / 2);
+	}
+	.js .mode-quick .cubes {
+		align-content: center;
+	}
+}
+/* Quick game: the reveal is the first thing in the card, so no separator line above it */
+.quiz > .final:first-child {
+	border-top: 0;
+	margin-top: 0;
+	padding-top: 0;
+}
+
+/* Short instruction above the tiles */
+.calendar-hint {
+	position: absolute;
+	z-index: 2;
+	top: 0.4em;
+	left: 50%;
+	transform: translateX(-50%);
+	width: max-content;
+	max-width: calc(100% - 2em);
+	margin: 0;
+	padding: 0.45em 1.2em;
+	font-family: 'Roboto Condensed', sans-serif;
+	font-weight: 700;
+	font-size: 1rem;
+	line-height: 1.3;
+	text-align: center;
+	color: #000;
+	background: rgba(255, 255, 255, 0.9);
+	border: 2px dashed #c5a24c;
+	border-radius: 999px;
+	pointer-events: none;
+}
+@media screen and (max-width: 50.75em) {
+	.calendar-hint {
+		position: relative;
+		top: auto;
+		left: auto;
+		transform: none;
+		width: auto;
+		max-width: none;
+		margin: 0 0.3em 0.9em;
+		border-radius: 18px;
+		font-size: 0.92rem;
+	}
+	.cubes { min-height: 0; }
+}
+
+/* The round logo at the top of a card that has no video */
+.intro__logo {
+	display: block;
+	width: min(24vh, 11em);
+	height: min(24vh, 11em);
+	margin: 1.2em auto 0.9em;
+	object-fit: cover;
+	object-position: 40% 50%;
+	border: 3px solid #c5a24c;
+	border-radius: 50%;
+}
+
+/* Starting page: the hero picture across the top of the card */
+.intro__hero {
+	display: block;
+	flex: none;
+	width: calc(100% + 3em);          /* bleed to the card's edges (card padding is 1.5em) */
+	max-width: none;
+	height: min(34vh, 21em);
+	margin: -1.25em -1.5em 1em;
+	object-fit: cover;
+	object-position: center 60%;
+	border-radius: 15px 15px 0 0;     /* follows the card's rounded top corners */
+	border-bottom: 3px solid #c5a24c;
+}
+@media screen and (max-width: 50.75em) {
+	.intro__hero {
+		width: calc(100% + 2.2em);   /* card padding is 1.1em on phones */
+		height: min(28vh, 14em);
+		margin: -1em -1.1em 0.9em;
+	}
+}
+
+/* ===================== Photo album ===================== */
+/* Instruction + Album button above the tiles */
+.calendar-bar {
+	position: absolute;
+	z-index: 2;
+	top: 0.4em;
+	left: 50%;
+	transform: translateX(-50%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6em;
+	width: max-content;
+	max-width: calc(100% - 2em);
+}
+.calendar-bar .calendar-hint {
+	position: static;
+	transform: none;
+	width: auto;
+	max-width: none;
+}
+.album-btn {
+	flex: none;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-size: 1.05rem;
+	color: #fff;
+	background: #000;
+	border: 2px solid #fff;
+	border-radius: 999px;
+	padding: 0.4em 1em;
+	cursor: pointer;
+	box-shadow: 0 3px 10px rgba(28, 45, 63, 0.2);
+	white-space: nowrap;
+}
+.album-btn:focus-visible { outline: 3px solid #c5a24c; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+	.album-btn:hover { background: #2b2b2b; }
+}
+@media screen and (max-width: 50.75em) {
+	.calendar-bar {
+		position: relative;
+		top: auto;
+		left: auto;
+		transform: none;
+		flex-direction: column;
+		width: auto;
+		max-width: none;
+		margin: 0 0.3em 0.9em;
+	}
+	.calendar-bar .calendar-hint { margin: 0; }
+}
+
+/* The picture on the result card */
+.quiz__unlock {
+	margin-top: 0.9em;
+	padding-top: 0.9em;
+	border-top: 2px dashed #e4d3a0;
+	text-align: center;
+}
+.quiz__unlock-photo {
+	display: block;
+	--ar: 1.7778;  /* πλάτος / ύψος: το συμπληρώνει το quiz.js από την ίδια την εικόνα */
+	width: min(100%, 26em, calc(24em * var(--ar)));
+	aspect-ratio: var(--ar);
+	margin: 0.3em auto 0.6em;
+	padding: 0;
+	border: 4px solid #fff;
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: 0 0 0 3px #c5a24c, 0 8px 20px rgba(28, 45, 63, 0.25);
+	cursor: zoom-in;
+	transform: rotate(-2deg);
+	background: #1c2d3f;
+}
+.quiz__unlock-photo img,
+.quiz__unlock-photo video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.quiz__unlock-photo.is-new { animation: photo-in 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+@keyframes photo-in {
+	from { transform: rotate(-14deg) scale(0.3); opacity: 0; }
+	to { transform: rotate(-2deg) scale(1); opacity: 1; }
+}
+
+/* Το κουτί που κρύβει την εικόνα: μαύρο με χρυσό, κουνιέται μέχρι να το ανοίξεις */
+.lucky {
+	display: block;
+	margin: 0 auto;
+	padding: 0 1em 0.2em;
+	border: 0;
+	background: none;
+	font: inherit;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+.lucky:focus { outline: none; }
+.lucky:focus-visible { outline: 3px solid #c5a24c; outline-offset: 2px; border-radius: 14px; }
+.lucky__crate {
+	position: relative;
+	display: block;
+	width: 8.5em;
+	height: 7.6em;
+	font-size: 0.88em;
+	margin: 0 auto 0.6em;
+	transform-origin: 50% 100%;
+	animation: lucky-wiggle 2.6s ease-in-out infinite;
+}
+.lucky__body,
+.lucky__lid {
+	position: absolute;
+	box-sizing: border-box;
+	border: 3px solid #c5a24c;
+	/* η χρυσή κορδέλα στη μέση */
+	background: linear-gradient(90deg, transparent 42%, #c5a24c 42%, #c5a24c 58%, transparent 58%), linear-gradient(#333, #111);
+}
+.lucky__body {
+	left: 5%;
+	right: 5%;
+	top: 28%;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 0 0 12px 12px;
+	color: #fff;
+	font-size: 3em;
+	line-height: 1;
+	font-weight: 700;
+	text-shadow: 0 0 6px #000, 0 0 6px #000, 0 2px 3px #000;
+	box-shadow: 0 8px 18px rgba(28, 45, 63, 0.35);
+}
+.lucky__lid {
+	left: 0;
+	right: 0;
+	top: 10%;
+	height: 24%;
+	border-radius: 10px 10px 4px 4px;
+	transform-origin: 100% 100%;
+}
+.lucky__glow {
+	position: absolute;
+	left: 50%;
+	top: 30%;
+	width: 13em;
+	height: 13em;
+	margin: -6.5em 0 0 -6.5em;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(255, 214, 102, 0.95), rgba(255, 214, 102, 0) 68%);
+	opacity: 0;
+	transform: scale(0.2);
+}
+/* η ταμπέλα πάνω από το κουτί */
+.lucky__plate {
+	display: table;
+	margin: 0 auto;
+	padding: 0.25em 1.1em 0.3em;
+	border: 3px solid #c5a24c;
+	border-radius: 10px;
+	background: #fbf5e3;
+	color: #1c2d3f;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-size: 1.35em;
+	line-height: 1.15;
+}
+.lucky__label {
+	display: inline-block;
+	padding: 0.5em 1.4em;
+	border-radius: 999px;
+	background: #000;
+	color: #fff;
+	font-weight: 700;
+}
+@media (hover: hover) {
+	.lucky:hover .lucky__label { background: #2b2b2b; }
+}
+.lucky.is-opening { cursor: default; }
+.lucky.is-opening .lucky__plate,
+.lucky.is-opening .lucky__label { visibility: hidden; }
+.lucky.is-opening .lucky__crate { animation: lucky-shake 0.5s linear; }
+.lucky.is-opening .lucky__lid { animation: lucky-lid 0.4s 0.5s ease-out both; }
+.lucky.is-opening .lucky__glow { animation: lucky-glow 0.4s 0.5s ease-out both; }
+@keyframes lucky-wiggle {
+	0%, 70%, 100% { transform: rotate(0); }
+	76%, 88% { transform: rotate(-5deg); }
+	82%, 94% { transform: rotate(5deg); }
+}
+@keyframes lucky-shake {
+	0%, 100% { transform: rotate(0); }
+	15%, 45%, 75% { transform: rotate(-8deg) scale(1.05); }
+	30%, 60%, 90% { transform: rotate(8deg) scale(1.05); }
+}
+@keyframes lucky-lid { to { transform: translate(2em, -3.5em) rotate(50deg); opacity: 0; } }
+@keyframes lucky-glow { to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+	.lucky .lucky__crate,
+	.lucky .lucky__lid,
+	.lucky .lucky__glow { animation: none !important; }
+}
+
+/* The album window */
+.album {
+	position: fixed;
+	inset: 0;
+	z-index: 5500;
+	display: flex;
+	padding: 1em;
+	background: rgba(28, 45, 63, 0.55);
+}
+.album__card {
+	position: relative;
+	margin: auto;
+	width: 100%;
+	max-width: 40em;
+	max-height: 100%;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	font-family: 'Roboto Condensed', sans-serif;
+	font-size: 1.05rem;
+	color: #1c2d3f;
+	text-align: center;
+	background: #fffaf6;
+	border: 3px solid #c5a24c;
+	border-radius: 18px;
+	box-shadow: 0 10px 30px rgba(28, 45, 63, 0.35);
+	padding: 1.25em 1.5em 1.5em;
+}
+.album__card > * { flex: none; }
+.album__close {
+	position: absolute;
+	top: 0.4em;
+	right: 0.5em;
+	width: 1.8em;
+	height: 1.8em;
+	font-size: 1.4em;
+	line-height: 1;
+	color: #000;
+	background: #fff;
+	border: 2px solid #000;
+	border-radius: 50%;
+	cursor: pointer;
+}
+.album__grid {
+	flex: 0 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(6.5em, 1fr));
+	gap: 0.7em;
+	padding: 0.4em 0.3em 0.6em;
+}
+.album__item {
+	position: relative;
+	aspect-ratio: 1;
+	padding: 0;
+	border: 3px solid #c5a24c;
+	border-radius: 14px;
+	overflow: hidden;
+	background: #1c2d3f;
+	cursor: zoom-in;
+}
+.album__item img,
+.album__item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.album__item-day {
+	position: absolute;
+	right: 0.3em;
+	bottom: 0.3em;
+	min-width: 1.7em;
+	height: 1.7em;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 999px;
+	border: 2px solid #fff;
+	background: #c5a24c;
+	color: #fff;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-size: 0.85em;
+}
+.album__item--locked {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.6em;
+	background: #fff;
+	border: 3px dashed #e4d3a0;
+	cursor: default;
+	opacity: 0.8;
+}
+.album__view {
+	flex: 0 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+}
+.album__big {
+	display: block;
+	max-width: 100%;
+	max-height: 52vh;
+	margin: 0 auto 0.7em;
+	border: 4px solid #fff;
+	border-radius: 14px;
+	box-shadow: 0 0 0 3px #c5a24c;
+}
+@media screen and (max-width: 50.75em) {
+	.album { padding: 0.6em; }
+	.album__card { padding: 1em 1em 1.2em; font-size: 1rem; }
+	.album__grid { grid-template-columns: repeat(3, 1fr); gap: 0.5em; }
+	.album__big { max-height: 45vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.quiz__unlock-photo.is-new { animation: none; }
+}
+
+/* Day result: ← Previous day | Back to list | Next day → */
+.quiz__nav--days .intro__btn { white-space: nowrap; }
+.quiz__nav--days .quiz__nav-prev { order: 1; }
+.quiz__nav--days .quiz__nav-list { order: 2; }
+.quiz__nav--days .quiz__nav-next { order: 3; }
+.intro__btn--ghost.is-disabled,
+.intro__btn--ghost:disabled {
+	background: #f5f5f5;
+	color: #949494;
+	box-shadow: 0 0 0 2px #d0d0d0;
+}
+@media screen and (max-width: 50.75em) {
+	/* phones: Previous + Next side by side, "Back to list" underneath */
+	.quiz__nav--days {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.55em;
+	}
+	.quiz__nav--days .intro__btn { padding: 0.55em 0.6em; font-size: 1em; }
+	.quiz__nav--days .quiz__nav-list { order: 4; grid-column: 1 / -1; justify-self: center; padding-left: 2em; padding-right: 2em; }
+	.quiz__nav--no-next .quiz__nav-prev { grid-column: 1 / -1; justify-self: center; }
+}
+@media screen and (max-width: 50.75em) {
+	.quiz__nav--days .quiz__nav-prev,
+	.quiz__nav--days .quiz__nav-next { width: 100%; }
+}
+
+/* Quick game: "See my result" sits on its own line under the three buttons */
+.quiz__nav--days .quiz__nav-result {
+	order: 5;
+	flex-basis: 100%;
+	max-width: max-content;
+	margin: 0 auto;
+}
+@media screen and (max-width: 50.75em) {
+	.quiz__nav--days .quiz__nav-result { grid-column: 1 / -1; justify-self: center; padding-left: 2em; padding-right: 2em; }
+}
+
+/* Hover title over the tiles ("6 Board Games"): white outline so it stands out on the photo */
+.title,
+.title *,
+.title::before {
+	text-shadow:
+		0.045em 0 #fff, -0.045em 0 #fff, 0 0.045em #fff, 0 -0.045em #fff,
+		0.032em 0.032em #fff, -0.032em -0.032em #fff, 0.032em -0.032em #fff, -0.032em 0.032em #fff;
+}
+
+/* Day title above the card ("Στολίζουμε!"): a bit smaller, with a white outline */
+.js .content__title {
+	font-size: clamp(2.4rem, 4.6vw, 4.6rem);
+}
+.js .content__title,
+.js .content__title * {
+	text-shadow:
+		0.04em 0 #fff, -0.04em 0 #fff, 0 0.04em #fff, 0 -0.04em #fff,
+		0.028em 0.028em #fff, -0.028em -0.028em #fff, 0.028em -0.028em #fff, -0.028em 0.028em #fff;
+}
+@media screen and (max-width: 50.75em) {
+	.js .content__title { font-size: 1.95rem; }
+}
+@media screen and (max-width: 26em) {
+	.js .content__title { font-size: 1.7rem; }
+}
+
+/* Questions with 3 answers: the last one is centred under the other two (no empty gap) */
+.quiz__answer:last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+	justify-self: center;
+	width: calc(50% - 0.3em);
+}
+@media screen and (max-width: 50.75em) {
+	.quiz__answer:last-child:nth-child(odd) { width: 100%; }
+}
+
+/* The intro video fills the same spot as the picture did */
+video.intro__hero {
+	background: #1c2d3f;
+	object-position: center center;
+}
+
+/* End-of-game video above the reveal */
+.final__video {
+	display: block;
+	width: 100%;
+	max-height: 42vh;
+	margin: 0 auto 1em;
+	object-fit: cover;
+	background: #1c2d3f;
+	border: 4px solid #fff;
+	border-radius: 14px;
+	box-shadow: 0 0 0 3px #c5a24c, 0 8px 20px rgba(28, 45, 63, 0.25);
+}
+@media screen and (max-width: 50.75em) {
+	.final__video { max-height: 32vh; }
+}
+
+/* Η αφίσα των αποτελεσμάτων: η εικόνα ολόκληρη (ποτέ κομμένη) και ο τίτλος πάνω σε σκούρο φόντο */
+.final__hero--pic {
+	margin: -1.25em -1.5em 1.3em;
+	border-bottom: 3px solid #c5a24c;
+	border-radius: 15px 15px 0 0;
+	overflow: hidden;
+	background: radial-gradient(circle at 50% 35%, #4a0d0a, #160404 75%);
+	color: #f6ebdc;
+}
+.final__photo {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-bottom: 3px solid #c5a24c;
+}
+.final__hero--pic .final__hero-text { padding: 1.2em 1.4em 0.4em; }
+.final__hero--pic .final__kicker { color: #ffd98a; }
+.final__hero--pic .final__lead { color: #dccab4; }
+@media screen and (max-width: 50.75em) {
+	.final__hero--pic { margin: -1em -1.1em 1.1em; }
+}
+@media screen and (min-width: 64em) {
+	.js .content__description.quiz:has(.final__hero--pic) { max-width: 60em; }
+	.final__hero--pic {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+	}
+	/* τόσο ψηλή όσο χωράει στην οθόνη */
+	.final__photo {
+		width: min(27em, (100vh - var(--header-h) - 5rem) * 0.75);
+		min-width: 21.5em;
+		border-bottom: 0;
+		border-right: 3px solid #c5a24c;
+	}
+	.final__hero--pic .final__hero-text { padding: 0.8em 1.6em; }
+	.final__hero--pic ~ .quiz__bars { max-width: 36em; margin-left: auto; margin-right: auto; }
+}
+
+/* Η εικόνα του τίτλου σου, ολόκληρη, στη θέση του ποσοστού */
+.final__rank-pic {
+	display: block;
+	box-sizing: content-box;  /* οι αναλογίες μετράνε χωρίς το πλαίσιο */
+	width: min(100% - 8px, 17em - 8px);
+	height: auto;
+	aspect-ratio: 3 / 4;
+	object-fit: cover;
+	object-position: 50% 0;
+	margin: 0.9em auto 1.1em;
+	border: 4px solid #c5a24c;
+	border-radius: 14px;
+	box-shadow: 0 0 28px 4px rgba(197, 162, 76, 0.6);
+	animation: final-pop 0.9s 1.1s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+@media screen and (min-width: 64em) {
+	/* δίπλα στην αφίσα: όσο ύψος αφήνουν τα κείμενα */
+	.final__hero--pic .final__rank-pic {
+		width: auto;
+		height: calc(max(21.5em, min(27em, (100vh - var(--header-h) - 5rem) * 0.75)) / 0.75 - 13em - 8px);
+	}
+}
+
+/* Final page: hide the day/round title and date so the reveal reads as its own page */
+.content__block.is-final .content__title,
+.content__block.is-final .content__meta {
+	display: none;
+}
+.quiz > .final:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+
+/* ===================== Sound buttons ===================== */
+/* all sounds and music, top-right corner */
+.sound-controls {
+	position: fixed;
+	z-index: 1002;
+	top: 12px;
+	right: 12px;
+	display: flex;
+	gap: 8px;
+}
+.sound-btn {
+	width: 42px;
+	height: 42px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	font-size: 1.15rem;
+	line-height: 1;
+	background: #fff;
+	border: 2px solid #c5a24c;
+	border-radius: 50%;
+	box-shadow: 0 3px 10px rgba(28, 45, 63, 0.2);
+	cursor: pointer;
+}
+.sound-btn.is-off { opacity: 0.55; border-style: dashed; }
+.sound-btn:disabled { cursor: default; }
+.sound-btn:focus-visible { outline: 3px solid #617228; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+	.sound-btn:not(:disabled):hover { border-color: #617228; }
+}
+@media screen and (max-width: 26em) {
+	.sound-controls { top: 8px; right: 8px; gap: 6px; }
+	.sound-btn { width: 36px; height: 36px; font-size: 1rem; }
+}
+
+
+/* ===================== Header spacing + sound controls (v2) ===================== */
+/* Phones: room above the title and logo so they don't touch the top of the screen */
+@media screen and (max-width: 50.75em) {
+	:root { --header-pad: 20px; }
+	.codrops-header { padding-top: var(--header-pad); }
+}
+@media screen and (max-width: 26em) {
+	:root { --header-pad: 16px; }
+}
+
+/* one pill, fixed at the top-right and lined up with the ΤΙ? ΠΑΙΚΤΙΚΟΤΗΤΑ; title row */
+.sound-controls {
+	top: calc(var(--header-pad) + var(--title-pad) + var(--title-fs) * var(--logo-h) / 2 - 25px);
+	right: 18px;
+	gap: 0;
+	padding: 3px;
+	background: #fff;
+	border: 2px solid #c5a24c;
+	border-radius: 999px;
+	box-shadow: 0 4px 14px rgba(28, 45, 63, 0.25);
+}
+.sound-btn {
+	width: 44px;
+	height: 40px;
+	border: 0;
+	border-radius: 999px;
+	box-shadow: none;
+	background: transparent;
+	font-size: 1.25rem;
+}
+.sound-btn + .sound-btn { border-left: 2px solid #f1e7c8; border-radius: 0 999px 999px 0; }
+.sound-btn.is-off { opacity: 0.45; border-style: solid; }
+@media (hover: hover) and (pointer: fine) {
+	.sound-btn:not(:disabled):hover { background: #f4f6ec; }
+}
+@media screen and (max-width: 26em) {
+	.sound-controls { right: 10px; top: calc(var(--header-pad) + var(--title-pad) + var(--title-fs) * var(--logo-h) / 2 - 22px); }
+	.sound-btn { width: 38px; height: 34px; font-size: 1.05rem; }
+}
+
+/* One round sound button (the music now follows it) */
+.sound-controls { padding: 3px; }
+.sound-btn { width: 42px; height: 42px; border-radius: 50%; }
+.sound-btn + .sound-btn { display: none; }
+@media screen and (max-width: 26em) {
+	.sound-btn { width: 36px; height: 36px; }
+}
+
+/* ===================== Loading screen ===================== */
+/* Full screen: the background picture with the loader in the middle (js/page-loader.js) */
+.jp-page-loader {
+	position: fixed;
+	inset: 0;
+	z-index: 8000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #0a1216 var(--bg-photo, url(../img/3.png)) no-repeat center center;
+	background-size: cover;
+	transition: opacity 0.6s ease, visibility 0.6s;
+}
+.jp-page-loader.is-done {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/* Portrait phones: the loading screen uses the same photo crop as the page */
+@media screen and (max-aspect-ratio: 1/1) {
+	.jp-page-loader {
+		background: #0a1216 var(--bg-photo, url(../img/3.png)) center / cover no-repeat;
+	}
+}
+
+/* From Uiverse.io by alexruix - https://uiverse.io/alexruix/white-cat-50
+   MIT License, Copyright (c) alexruix (Alex Ruiz)
+   (class and animation names prefixed with "jp-" so they can't clash with the rest of the page;
+   changed from a coral square to a black circle) */
+.jp-loader {
+	width: 48px;
+	height: 48px;
+	margin: auto;
+	position: relative;
+}
+.jp-loader:before {
+	content: '';
+	width: 48px;
+	height: 5px;
+	background: rgba(255, 255, 255, 0.3);
+	position: absolute;
+	top: 70px;
+	left: 0;
+	border-radius: 50%;
+	animation: jp-shadow324 0.5s linear infinite;
+}
+.jp-loader:after {
+	content: '';
+	width: 100%;
+	height: 100%;
+	background: #000;
+	position: absolute;
+	top: 0;
+	left: 0;
+	box-sizing: border-box;
+	border: 3px solid #fff;  /* the background photo is dark: like the black buttons */
+	border-radius: 50%;
+	animation: jp-jump7456 0.5s linear infinite;
+}
+@keyframes jp-jump7456 {
+	0%, 100% { transform: translateY(0); }
+	25%, 75% { transform: translateY(9px); }
+	50% { transform: translateY(18px) scale(1, .9); }
+}
+@keyframes jp-shadow324 {
+	0%, 100% { transform: scale(1, 1); }
+	50% { transform: scale(1.2, 1); }
+}
+
+/* "Tap to start" on the loading screen (when the browser wants a tap before playing sound) */
+.jp-start-btn {
+	display: flex;
+	align-items: center;
+	gap: 0.8em;
+	padding: 0.7em 1.6em 0.7em 0.9em;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	color: #fff;
+	background: #000;
+	border: 3px solid #fff;
+	border-radius: 999px;
+	box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45), 0 10px 26px rgba(28, 45, 63, 0.3);
+	cursor: pointer;
+	animation: jp-start-in 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both, jp-start-pulse 1.8s 0.6s ease-in-out infinite;
+}
+.jp-start-btn__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.2em;
+	height: 2.2em;
+	padding-left: 0.15em;
+	font-size: 1.2rem;
+	color: #000;
+	background: #fff;
+	border-radius: 50%;
+}
+.jp-start-btn__text {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	line-height: 1.15;
+	font-size: 1.35rem;
+}
+.jp-start-btn__text span + span {
+	font-size: 0.8em;
+	color: #e9edd6;
+}
+.jp-start-btn:focus-visible { outline: 3px solid #c5a24c; outline-offset: 3px; }
+@keyframes jp-start-in {
+	from { transform: scale(0.6); opacity: 0; }
+	to { transform: scale(1); opacity: 1; }
+}
+@keyframes jp-start-pulse {
+	0%, 100% { box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45), 0 10px 26px rgba(28, 45, 63, 0.3), 0 0 0 0 rgba(255, 255, 255, 0.6); }
+	50% { box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45), 0 10px 26px rgba(28, 45, 63, 0.3), 0 0 0 14px rgba(255, 255, 255, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.jp-start-btn { animation: none; }
+}
+
+/* More space between the gold line under a heading and the buttons below it */
+.intro__title + .intro__nav {
+	margin-top: 1.4em;
+}
+.intro__card--hero {
+	padding-bottom: 1.8em;
+}
+
+/* Phones: the video cards (language, welcome back, are you ready) are taller, with more room */
+@media screen and (max-width: 50.75em) {
+	.intro__card--hero {
+		padding-bottom: 1.8em;
+	}
+	.intro__card--hero .intro__hero {
+		height: min(38vh, 20em);
+		margin-bottom: 1.3em;
+	}
+	.intro__card--hero .quiz__kicker {
+		margin-bottom: 0.6em;
+	}
+	.intro__card--hero .intro__title {
+		font-size: 1.85em;
+		padding-bottom: 0.6em;
+		margin-bottom: 0.4em;
+	}
+.intro__card--hero .intro__title + .intro__nav {
+		margin-top: 1.6em;
+	}
+}
+
+/* More space below the buttons at the bottom of the intro cards */
+.intro__card--hero { padding-bottom: 2.6em; }
+@media screen and (max-width: 50.75em) {
+	.intro__card--hero { padding-bottom: 2.4em; }
+}
+
+/* ===================== Album pages ===================== */
+/* 10 slots per page on wider screens (5 x 2), 9 on phones (3 x 3) */
+.album__grid { grid-template-columns: repeat(5, 1fr); }
+@media screen and (max-width: 50.75em) {
+	.album__grid { grid-template-columns: repeat(3, 1fr); }
+}
+/* Locked slots: a lock and the day / round number */
+.album__item--locked { position: relative; flex-direction: column; }
+/* κουτί που δεν άνοιξε: το σήμα του γύρου, σβησμένο */
+.album__item--locked .album__lock { width: 58%; height: 58%; border-width: 2px; filter: grayscale(1); opacity: 0.55; }
+.album__item-day--locked {
+	background: #fff;
+	color: #b9a87a;
+	border-color: #e4d3a0;
+}
+/* ‹ Page 2 of 4 › */
+.album__pager,
+.album__view-nav {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.8em;
+	margin-top: 0.6em;
+	flex: none;
+}
+.album__view-nav { border-top: 0; padding-top: 0.4em; }
+.album__page-text {
+	min-width: 8em;
+	font-weight: 700;
+	color: #000;
+}
+.album__page-btn {
+	width: 2.4em;
+	height: 2.4em;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 0 0.12em;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-size: 1.3rem;
+	line-height: 1;
+	color: #fff;
+	background: #000;
+	border: 0;
+	border-radius: 50%;
+	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+	cursor: pointer;
+}
+.album__page-btn.is-disabled,
+.album__page-btn:disabled {
+	background: #d9d9d9;
+	color: #767676;
+	box-shadow: none;
+	cursor: default;
+}
+.album__page-btn:focus-visible { outline: 3px solid #c5a24c; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+	.album__page-btn:not(:disabled):hover { background: #2b2b2b; }
+}
+
+/* Short screens: the intro video shrinks to make room, so the buttons always fit inside the card */
+.intro__card--hero .intro__hero {
+	flex: 0 1 auto;
+	min-height: 6.5em;
+}
+.intro__card--hero > :not(.intro__hero) { flex-shrink: 0; }
+.intro__card--hero { overflow-y: auto; } /* last resort on tiny screens: scroll inside the card */
+@media screen and (max-height: 720px) and (max-width: 50.75em) {
+	.intro__card--hero .intro__hero { height: 30vh; margin-bottom: 0.9em; }
+	.intro__card--hero .intro__title { font-size: 1.6em; padding-bottom: 0.45em; }
+.intro__card--hero .intro__title + .intro__nav { margin-top: 1.1em; }
+	.intro__card--hero { padding-bottom: 1.6em; }
+}
+
+/* Phones: bigger, easier-to-read text in the question and result cards */
+@media screen and (max-width: 50.75em) {
+	.js .content__description.quiz { font-size: 1.12rem; }
+	.quiz__question { font-size: 1.5em; line-height: 1.2; }
+	.quiz__answer { font-size: 1.08em; line-height: 1.3; padding: 0.85em 1em; }
+	.quiz__kicker { font-size: 0.85em; }
+	.quiz__hint { font-size: 0.95em; }
+	.quiz__bar { font-size: 1em; }
+	.intro__card { font-size: 1.08rem; }
+.intro__rules li { line-height: 1.4; }
+}
+@media screen and (max-width: 26em) {
+	.js .content__description.quiz { font-size: 1.08rem; }
+}
+
+/* The big day/round titles are gone (questions are random now): hide the empty title element */
+.js .content__title { display: none !important; }
+
+/* Phones: buttons side by side share the card's width instead of overflowing it */
+@media screen and (max-width: 50.75em) {
+	.intro__nav,
+	.quiz__nav {
+		gap: 0.6em;
+	}
+	.intro__nav .intro__btn,
+	.quiz__nav:not(.quiz__nav--days) .intro__btn {
+		flex: 1 1 0;
+		min-width: 0;
+		max-width: 12em;
+		padding: 0.55em 0.7em;
+		font-size: 1.12em;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.intro__card { padding-left: 1em; padding-right: 1em; }
+}
+@media screen and (max-width: 26em) {
+	.intro__nav .intro__btn,
+	.quiz__nav:not(.quiz__nav--days) .intro__btn { font-size: 1.02em; }
+}
+
+/* Tile hover title: no number in front when the title already contains it (see main3.js) */
+.title:not([data-number])::before { display: none; }
+
+
+/* ===================== ΤΙ? ΠΑΙΚΤΙΚΟΤΗΤΑ; ===================== */
+/* Χειριστήριο αντί για χαρτοπόλεμος: ✕ και ○ */
+.confetti__bit {
+	position: absolute;
+	top: -40px;
+	width: var(--size, 20px);
+	height: var(--size, 20px);
+	background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 4L16 16M16 4L4 16' stroke='%23c5a24c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+	animation: confetti-fall linear both;
+}
+.confetti__bit.is-green { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7' fill='none' stroke='%23617228' stroke-width='4'/%3E%3C/svg%3E"); }
+
+/* Ο τίτλος είναι ελληνικός: το M PLUS Rounded 1c είναι πιο φαρδύ από το Lilita One */
+.title-main { font-size: 0.72em; font-weight: 800; line-height: 1.05; }
+
+/* Στρογγυλά σήματα: το γράμμα (αν λείπει το εξώφυλλο) μεγαλώνει μαζί με τον κύκλο */
+.avatar {
+	container-type: size;
+	background: #fbf5e3;
+}
+.avatar .avatar__letter {
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	color: #c5a24c;
+	font-size: 58cqmin;
+	line-height: 1;
+}
+.cube--done .tile { background: #fbf5e3; }
+
+
+.quiz__rank { font-size: 1.9em; }
+.quiz__result-text { min-width: 0; }
+/* κινητό: και το πιο μεγάλο όνομα χωράει δίπλα στο σήμα */
+@media screen and (max-width: 50.75em) {
+	.quiz__result { gap: 0.8em; }
+	.quiz__result .avatar { width: 4.2em; height: 4.2em; }
+	.quiz__rank { font-size: min(1.9em, (100vw - 168px) / 8.8); }
+}
+/* Χώρος για το χρυσό πλαίσιο, ώστε να μην κόβεται πάνω */
+.album__view { padding: 4px 4px 0; }
+
+/* Πάνω από κάθε ερώτηση: η εικόνα του παιχνιδιού, ως τις άκρες της κάρτας */
+.quiz__banner {
+	position: relative;
+	height: 9.5em;
+	margin: -1.25em -1.5em 0.9em;
+	overflow: hidden;
+	border-radius: 15px 15px 0 0;
+	border-bottom: 3px solid #c5a24c;
+}
+.quiz__banner-shot {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+.quiz__banner-tag {
+	position: absolute;
+	left: 0.8em;
+	bottom: 0.6em;
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0;
+	padding: 0.25em 1em 0.25em 0.25em;
+	font-weight: 700;
+	color: #1c2d3f;
+	background: rgba(255, 255, 255, 0.94);
+	border-radius: 999px;
+}
+.avatar--game { width: 2.8em; height: 2.8em; border-width: 2px; }
+.quiz__bars--pics .avatar--tiny { width: 2.3em; height: 2.3em; }
+.quiz__bars--pics .quiz__bar { grid-template-columns: 9.8em 1fr 2.8em; }
+@media screen and (max-width: 50.75em) {
+	.quiz__banner { height: 7em; margin: -1em -1.1em 0.7em; }
+}
+
+
+/* ===================== Η πρώτη σελίδα: μεγάλο βίντεο πάνω στο φόντο ===================== */
+.intro--video {
+	position: fixed;
+	inset: 0;
+	z-index: 1001;  /* πάνω από τον τίτλο, κάτω από το κουμπί του ήχου */
+	height: auto;
+	padding: 0;
+}
+body:has(.intro--video) .codrops-header__title { visibility: hidden; }  /* αλλιώς το βίντεο πέφτει πάνω στον τίτλο */
+.intro--video .intro__card {
+	position: relative;
+	width: max-content;
+	max-width: 100%;
+	padding: 0;
+	overflow: hidden;
+	background: #000;
+	border: 4px solid #fff;
+	border-radius: 14px;
+	box-shadow: 0 0 0 3px #c5a24c, 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.intro__stage {
+	--ar: 0.5625;  /* πλάτος / ύψος: το συμπληρώνει το quiz.js από το ίδιο το βίντεο */
+	/* όσο μεγάλο χωράει στην οθόνη (και το πλαίσιο με λίγο αέρα γύρω του) */
+	--stage-h: min(100vh - 2.5rem, (100vw - 2.5rem) / var(--ar));
+	position: relative;
+	flex: none;
+	height: var(--stage-h);
+	width: calc(var(--stage-h) * var(--ar));
+	container-type: inline-size;
+}
+@supports (height: 100dvh) {
+	.intro__stage { --stage-h: min(100dvh - 2.5rem, (100vw - 2.5rem) / var(--ar)); }
+}
+.intro__video {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: contain;
+	pointer-events: none;  /* μόνο εικόνα: δεν πατιέται, και ο browser δεν δείχνει δικά του κουμπιά πάνω του */
+}
+/* Μόλις τελειώσει: το κείμενο πάνω στο τελευταίο καρέ */
+.intro__stage-text {
+	position: absolute;
+	top: 20%;
+	left: 0;
+	right: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin: 0;
+	font-family: "M PLUS Rounded 1c", sans-serif;
+	font-weight: 800;
+	font-size: 10cqw;
+	line-height: 1.15;
+	text-align: center;
+	color: #fff;
+	text-shadow: 0 0 0.12em #000, 0 0.05em 0.2em #000, 0 0 0.7em rgba(0, 0, 0, 0.85);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.8s ease;
+}
+.intro__stage.is-ended .intro__stage-text { opacity: 1; }
+/* Μικρό κουμπί πάνω δεξιά: παίζει ξανά το βίντεο */
+.intro__replay {
+	position: absolute;
+	z-index: 1;
+	top: 10px;
+	right: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	color: #fff;
+	background: #000;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	cursor: pointer;
+}
+.intro__replay:focus-visible { outline: 3px solid #c5a24c; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+	.intro__replay:hover { color: #000; background: #fff; }
+}
+/* Τα κουμπιά, πάνω στο κάτω μέρος του βίντεο */
+.intro--video .intro__nav {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	margin: 0;
+	padding: 3em 0.8em 1.4em;
+	background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.75));
+	pointer-events: none;
+}
+.intro--video .intro__nav .intro__btn {
+	flex: 0 1 auto;
+	max-width: none;
+	padding: 0.5em 1.2em;
+	white-space: nowrap;
+	pointer-events: auto;
+}
+.intro--video .intro__btn:not(.intro__btn--ghost) { box-shadow: 0 0 0 2px #fff; }  /* το μαύρο κουμπί ξεχωρίζει πάνω στο σκούρο βίντεο */
+.intro__progress {
+	position: absolute;
+	z-index: 1;
+	left: 0;
+	right: 0;
+	bottom: 5.6em;
+	margin: 0;
+	font-weight: 700;
+	color: #fff;
+	text-shadow: 0 0 4px #000, 0 1px 6px #000;
+	pointer-events: none;
+}
+
+/* «Γύρος 1 από 10» κάτω από την κάρτα: λευκό περίγραμμα, για να διαβάζεται πάνω στο σκούρο φόντο */
+.js .content__meta {
+	font-size: 1.15rem;
+	text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff, 1px 1px #fff, -1px -1px #fff, 1px -1px #fff, -1px 1px #fff;
+}
+
+/* ===================== Ψηλές κάρτες: πιάνουν όλο το ύψος κάτω από τον τίτλο (έως 50em) ===================== */
+.intro:not(.intro--video) .intro__card {
+	height: 100%;
+	max-height: min(100%, 50em);
+}
+/* Κανόνες: οι γραμμές μοιράζονται το ύψος */
+.intro__rules {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+}
+.intro__rules li {
+	flex: 1 0 auto;
+	align-items: center;
+	gap: 0.8em;
+	font-size: 1.35em;
+	line-height: 1.3;
+}
+/* το εικονίδιο κάθε κανόνα μέσα σε κύκλο, όπως τα σήματα των παιχνιδιών */
+.intro__rules .intro__icon {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5em;
+	height: 2.5em;
+	font-size: 1.1em;
+	line-height: 1;
+	border: 3px solid #c5a24c;
+	border-radius: 50%;
+	background: #fbf5e3;
+}
+@media screen and (max-width: 50.75em) {
+	.intro__rules li { font-size: 1.18em; gap: 0.65em; }
+	.intro__rules .intro__icon { width: 2.2em; height: 2.2em; }
+}
+@media screen and (max-width: 50.75em) and (max-height: 700px) {
+	.intro__rules li { font-size: 1.05em; }
+}
+/* χαμηλή οθόνη υπολογιστή: πιο φαρδιά κάρτα, για να χωράνε όλοι οι κανόνες χωρίς κύλιση */
+@media screen and (min-width: 50.8em) and (max-height: 800px) {
+	.intro__card:has(.intro__rules) { max-width: 46em; }
+	.intro__rules li { font-size: 1.2em; padding: 0.25em 0; }
+	.intro__rules .intro__icon { width: 2em; height: 2em; font-size: 1em; }
+}
+@media screen and (min-width: 50.8em) and (max-height: 680px) {
+	.intro__rules li { font-size: 1.1em; padding: 0.1em 0; line-height: 1.2; }
+	.intro__rules .intro__icon { width: 1.8em; height: 1.8em; border-width: 2px; }
+}
+/* Πρώτη σελίδα χωρίς βίντεο: μεγάλο λογότυπο, όλα στο κέντρο της κάρτας */
+.intro__logo {
+	width: min(32vh, 17em);
+	height: min(32vh, 17em);
+	margin: auto auto 1em;
+}
+.intro:not(.intro--video) .intro__card--hero .intro__nav { margin-bottom: auto; }
+@media screen and (max-height: 720px) {
+	.intro__logo { width: 22vh; height: 22vh; }
+}
+/* Ερωτήσεις και αποτελέσματα: όσο το ύψος της οθόνης, μαζί με το «Γύρος 1 από 10» από κάτω */
+.js .content__description.quiz { flex: none; min-height: min(50rem, calc(100% - 4rem)); }
+.js .content__description.quiz--question {
+	display: flex;
+	flex-direction: column;
+}
+.quiz--question > * { flex: none; }
+.quiz--question > .quiz__answers {
+	flex: 1 0 auto;
+	grid-auto-rows: 1fr;
+}
+
+/* ===================== Κινητό: τίτλος αριστερά, ήχος στη μέση, λογότυπο δεξιά ===================== */
+@media screen and (max-width: 50.75em) {
+	:root {
+		/* όσο μεγάλος χωράει ο τίτλος αριστερά από το κουμπί του ήχου */
+		--title-fs: clamp(1.2rem, 10.3vw - 10px, 2.6rem);
+		--title-pad: 0.25rem;
+		--logo-h: 2.1;
+		--header-pad: 12px;
+		--sound-mid: calc(var(--header-pad) + var(--title-pad) + var(--title-fs) * var(--logo-h) / 2);  /* η μέση της γραμμής */
+	}
+	.codrops-header {
+		-webkit-justify-content: center;
+		justify-content: center;
+		padding-left: 14px;
+		padding-right: 14px;
+	}
+	.codrops-header__main { width: 100%; max-width: 34rem; }
+	.codrops-header__title {
+		display: flex;
+		width: 100%;
+		justify-content: space-between;
+		filter: drop-shadow(0.8px 0 0 #fff) drop-shadow(-0.8px 0 0 #fff) drop-shadow(0 0.8px 0 #fff) drop-shadow(0 -0.8px 0 #fff);  /* πιο λεπτό περίγραμμα στα μικρά γράμματα */
+		padding-left: 0;
+		padding-right: 0;
+	}
+	.title-main { font-size: 0.6em; }
+	.title-logo { border-width: 2px; }
+	.sound-controls {
+		top: var(--sound-mid);
+		left: 50%;
+		right: auto;
+		transform: translate(-50%, -50%);
+	}
+	.sound-btn { width: 36px; height: 36px; font-size: 1.05rem; }
+	/* πρώτη σελίδα: το βίντεο ξεκινά κάτω από το κουμπί του ήχου */
+	.intro--video { padding-top: calc(var(--sound-mid) + 34px); }
+	.intro__stage { --stage-h: min(100vh - var(--sound-mid) - 34px - 1.5rem, (100vw - 2.5rem) / var(--ar)); }
+}
+@supports (height: 100dvh) {
+	@media screen and (max-width: 50.75em) {
+		.intro__stage { --stage-h: min(100dvh - var(--sound-mid) - 34px - 1.5rem, (100vw - 2.5rem) / var(--ar)); }
+	}
+}
+
+/* ===================== Τα σήματα των παιχνιδιών στη θέση των emojis ===================== */
+.intro__rules .intro__icon { overflow: hidden; }
+.sound-btn { color: #1c2d3f; }
+.sound-btn svg { display: block; }
+/* μικρό σήμα δίπλα σε κείμενο */
+.avatar.avatar--inline {
+	display: inline-block;
+	width: 1.7em;
+	height: 1.7em;
+	border-width: 2px;
+	vertical-align: middle;
+}
+.album-btn .avatar--inline { margin: -0.2em 0.5em -0.2em -0.35em; }
+.quiz__thanks .avatar--inline { margin-left: 0.5em; }
